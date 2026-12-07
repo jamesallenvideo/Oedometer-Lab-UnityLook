@@ -80,7 +80,7 @@ mv.addEventListener("error", () => {
   quality.hidden = false;
 });
 mv.addEventListener("load", () => go("primary"));
-mv.src = "models/oedometer_lab.gltf?v=20261207z";   // version tag: browsers never mix cached files from different releases
+mv.src = "models/oedometer_lab.gltf?v=20261207w5";   // version tag: browsers never mix cached files from different releases
 
 const num = s => parseFloat(s);
 const rad = s => s.trim().endsWith("deg") ? num(s) * Math.PI / 180 : num(s);
