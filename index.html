@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Oedometer Lab – Unity Look</title>
+  <meta name="description" content="Interactive 3D model of a soils-lab bench with three lever-arm oedometer (1D consolidation) stations.">
+  <link rel="stylesheet" href="css/style.css">
+  <!-- Google <model-viewer> web component (open source), pinned version -->
+  <script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.1.0/dist/model-viewer.min.js"></script>
+</head>
+<body>
+  <header class="bar">
+    <h1>Oedometer Lab <span>Unity look · interactive 3D model</span></h1>
+    <p class="hint">Drag to look around the lab &middot; scroll / pinch to zoom &middot; right-drag or two-finger drag to pan</p>
+    <p class="quality" id="quality" hidden></p>
+  </header>
+
+  <main>
+    <model-viewer id="lab"
+      poster="images/preview.jpg"
+      alt="Lab bench with three lever-arm oedometer stations, a dismantled consolidation cell, slotted weights, a safety poster and a whiteboard of consolidation equations"
+      camera-controls
+      touch-action="pan-y"
+      interaction-prompt="none"
+      camera-target="-0.12m 0.26m 0.05m"
+      camera-orbit="138deg 75deg 1.65m"
+      field-of-view="42deg"
+      min-camera-orbit="-Infinity 5deg 0.3m"
+      max-camera-orbit="Infinity 175deg 6m"
+      min-field-of-view="15deg"
+      max-field-of-view="60deg"
+      interpolation-decay="120"
+      environment-image="images/lab_environment.jpg"
+      tone-mapping="none"
+      exposure="1.0"
+      shadow-intensity="0"
+      loading="eager">
+
+
+      <div class="progress" slot="progress-bar"><div class="progress-fill"></div></div>
+    </model-viewer>
+
+    <nav class="views" aria-label="Camera views">
+      <button data-view="primary" class="active">Primary Row</button>
+      <button data-view="frontleft">Front Left</button>
+      <button data-view="celltop">Cell Top Down</button>
+      <button data-view="frontelev">Front Elevation</button>
+      <button data-view="side">Side Profile</button>
+    </nav>
+  </main>
+
+  <footer class="bar small">
+    VJTOED-04 lever-arm oedometers &middot; modelled and rendered in Cinema 4D / Redshift, exported as glTF
+  </footer>
+
+  <script src="js/viewer.js?v=20261207v"></script>
+</body>
+</html>
