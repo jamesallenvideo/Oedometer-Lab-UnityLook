@@ -79,8 +79,18 @@ mv.addEventListener("error", () => {
   quality.textContent = "The 3D model could not be loaded - please refresh the page.";
   quality.hidden = false;
 });
-mv.addEventListener("load", () => go("primary"));
-mv.src = "models/oedometer_lab.gltf?v=20261207w5";   // version tag: browsers never mix cached files from different releases
+// depth precision: model-viewer puts the near clip plane at 1/1000 of the model size (1.2 cm here), which leaves
+// too little depth resolution for faces a fraction of a millimetre apart -> flicker. The camera stays 15 cm off
+// the walls and 30 cm from its target, so a 4 cm near plane is safe and roughly 3x more precise.
+const NEAR = 0.04;
+function tightenDepth() {
+  const sym = Object.getOwnPropertySymbols(mv).find(s => s.description === "scene");
+  const cam = sym && mv[sym] && mv[sym].camera;
+  if (cam && cam.near !== NEAR) { cam.near = NEAR; cam.updateProjectionMatrix(); }
+}
+mv.addEventListener("camera-change", tightenDepth);
+mv.addEventListener("load", () => { tightenDepth(); go("primary"); });
+mv.src = "models/oedometer_lab.gltf?v=20261207w6";   // version tag: browsers never mix cached files from different releases
 
 const num = s => parseFloat(s);
 const rad = s => s.trim().endsWith("deg") ? num(s) * Math.PI / 180 : num(s);
