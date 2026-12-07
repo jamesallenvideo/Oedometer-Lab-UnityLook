@@ -1,0 +1,54 @@
+:root {
+  --bg: #f4f3f0;
+  --panel: #ffffff;
+  --text: #1d1f23;
+  --muted: #5d6470;
+  --accent: #1f4fb8;
+  --line: #d9d7d2;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #15171a; --panel: #1f2226; --text: #eceef1; --muted: #a2a9b4; --accent: #7aa2ff; --line: #33373d; }
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex; flex-direction: column;
+  background: var(--bg); color: var(--text);
+  font: 15px/1.45 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+.bar { padding: 12px 16px; }
+.bar h1 { margin: 0; font-size: 1.15rem; font-weight: 650; }
+.bar h1 span { font-weight: 400; color: var(--muted); }
+.hint { margin: 2px 0 0; color: var(--muted); font-size: 0.85rem; }
+.quality { margin: 2px 0 0; color: var(--muted); font-size: 0.75rem; }
+.small { color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--line); }
+main { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 0 16px 12px; gap: 10px; }
+
+model-viewer {
+  flex: 1; width: 100%; min-height: 60vh;
+  background: radial-gradient(ellipse at 50% 35%, #fbfaf7 0%, #e4e1db 100%);
+  border: 1px solid var(--line); border-radius: 10px;
+  --poster-color: transparent;
+}
+@media (prefers-color-scheme: dark) {
+  model-viewer { background: radial-gradient(ellipse at 50% 35%, #3a3d42 0%, #1b1d21 100%); }
+}
+
+.views { display: flex; flex-wrap: wrap; gap: 8px; }
+.views button {
+  font: inherit; cursor: pointer; border-radius: 999px;
+}
+.views button {
+  padding: 7px 14px; border: 1px solid var(--line); background: var(--panel); color: var(--text);
+}
+.views button.active, .views button:hover { border-color: var(--accent); color: var(--accent); }
+
+
+.progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: transparent; }
+.progress-fill { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.progress.hide { display: none; }
+
+@media (max-width: 600px) {
+  .hint { display: none; }
+  model-viewer { min-height: 55vh; }
+}
